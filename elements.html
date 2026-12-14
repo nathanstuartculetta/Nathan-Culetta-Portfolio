@@ -1,0 +1,351 @@
+<!DOCTYPE HTML>
+<!--
+	Spectral by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+	Adapted for Nathan Stuart Culetta — Benchmarks, Rubrics, Career Metrics & Visual Proof
+-->
+<html lang="en">
+	<head>
+		<title>Benchmarks, Rubrics &amp; Stack | Nathan Stuart Culetta</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="Structured benchmark tables, RLHF/SFT QA standards, verification snippets, career impact metrics, and credentials for Nathan Stuart Culetta." />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<link rel="icon" type="image/jpeg" href="images/profile-avatar.jpg" />
+		<style>
+			/* Top-right standard profile avatar & preview polish */
+			#header nav > ul {
+				display: flex;
+				align-items: center;
+			}
+			#header nav > ul > li.nav-avatar {
+				display: flex;
+				align-items: center;
+				height: 3em;
+				padding: 0 1em 0 0.25em;
+				margin: 0;
+			}
+			#header nav > ul > li.nav-avatar > a.profile-icon-link {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				padding: 0;
+				border: 0;
+				line-height: 0;
+				height: auto;
+			}
+			#header nav > ul > li.nav-avatar > a.profile-icon-link img {
+				width: 34px;
+				height: 34px;
+				border-radius: 50%;
+				object-fit: cover;
+				border: 2px solid #eab308;
+				box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+				transition: transform 0.2s ease, border-color 0.2s ease;
+				display: block;
+			}
+			#header nav > ul > li.nav-avatar > a.profile-icon-link:hover img {
+				transform: scale(1.08);
+				border-color: #fde047;
+			}
+			.spotlight .image a,
+			.box.alt .image.fit a {
+				display: block;
+				border: 0;
+			}
+			.spotlight .image img,
+			.box.alt .image.fit img {
+				border-radius: 4px;
+				box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+			}
+			@media screen and (max-width: 736px) {
+				#header nav > ul > li.nav-avatar {
+					padding: 0 0.65em 0 0.15em;
+				}
+				#header nav > ul > li.nav-avatar > a.profile-icon-link img {
+					width: 30px;
+					height: 30px;
+				}
+			}
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Page Wrapper -->
+			<div id="page-wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<h1><a href="index.html">Nathan Stuart Culetta</a></h1>
+						<nav id="nav">
+							<ul>
+								<li class="special">
+									<a href="#menu" class="menuToggle"><span>Menu</span></a>
+									<div id="menu">
+										<ul>
+											<li><a href="index.html">Home</a></li>
+											<li><a href="generic.html">Case Studies &amp; Methodology</a></li>
+											<li><a href="elements.html">Benchmarks, Rubrics &amp; Stack</a></li>
+											<li><a href="https://github.com/nathanstuartculetta" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+											<li><a href="https://www.linkedin.com/in/nathan-stuart-culetta" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+										</ul>
+									</div>
+								</li>
+								<li class="nav-avatar">
+									<a href="https://github.com/nathanstuartculetta" target="_blank" rel="noopener noreferrer" class="profile-icon-link" title="Nathan Stuart Culetta — GitHub Profile">
+										<img src="images/profile-avatar.jpg" alt="Nathan Stuart Culetta profile icon" width="34" height="34" />
+									</a>
+								</li>
+							</ul>
+						</nav>
+					</header>
+
+				<!-- Main -->
+					<article id="main">
+						<header>
+							<h2>Benchmarks, Rubrics &amp; Technical Stack</h2>
+							<p>Auditable project results, AI evaluation domains, verification code, and verified credentials</p>
+						</header>
+						<section class="wrapper style5">
+							<div class="inner">
+
+								<!-- Section 1: Evaluation Standard & Code Snippet -->
+								<section>
+									<h4>AI Evaluation &amp; Auditing Philosophy</h4>
+									<blockquote>A useful model evaluation or executive deliverable does not hide behind surface complexity. Every claim should pair a clear baseline, an auditable metric, an honest accounting of where the method breaks, and a written rationale that a peer reviewer can verify independently.</blockquote>
+
+									<h5>Sample Verification Pattern: Deterministic Check &amp; SRM Guardrail (Python)</h5>
+									<pre><code># Example guardrail pattern used across inference &amp; experimentation audits
+import math
+
+def check_srm_zscore(control_n: int, variant_n: int, expected_ratio: float = 0.5) -> dict:
+    """Flags Sample-Ratio Mismatch (SRM) before trusting A/B test conversion lift."""
+    total = control_n + variant_n
+    expected_variant = total * expected_ratio
+    std_err = math.sqrt(total * expected_ratio * (1 - expected_ratio))
+    z_score = (variant_n - expected_variant) / std_err
+    return {
+        "total_users": total,
+        "observed_variant_share": round(variant_n / total, 4),
+        "z_score": round(z_score, 3),
+        "srm_flag_99pct": abs(z_score) &gt; 2.576,
+    }</code></pre>
+								</section>
+
+								<hr />
+
+								<!-- Section 2: Core Domains & Technical Stack -->
+								<section>
+									<h4>AI Evaluation Domains &amp; Core Competencies</h4>
+									<div class="row">
+										<div class="col-6 col-12-medium">
+											<h5>LLM Post-Training &amp; Quality Assurance</h5>
+											<ul>
+												<li>RLHF &amp; SFT Evaluation (1,050+ tasks, 97.4% QA pass rate)</li>
+												<li>Pairwise Response Ranking &amp; Custom Rubric Design</li>
+												<li>Multi-Turn &amp; Adversarial Business Prompting</li>
+												<li>Hallucination Detection, Factuality &amp; Safety Auditing</li>
+												<li>Structured Error Tagging &amp; Rubric Calibration</li>
+											</ul>
+											<h5>Business, Spreadsheet &amp; Multimodal QA</h5>
+											<ul class="alt">
+												<li>Excel Financial &amp; Statistical Model Auditing</li>
+												<li>Native PowerPoint (PPTX) Slide Reconstruction</li>
+												<li>Visual-to-Editable QA &amp; Defensible Change Logs</li>
+												<li>Pricing, ROI Modeling &amp; GA4 / CRM Reconciliation</li>
+											</ul>
+										</div>
+										<div class="col-6 col-12-medium">
+											<h5>Coding, Data &amp; Quantitative Verification</h5>
+											<ul>
+												<li>Python, SQL, Git &amp; CLI Verification Harnesses</li>
+												<li>AI Coding Agents &amp; Reproducible ML Pipelines</li>
+												<li>ML Inference &amp; Numerical Stability Debugging</li>
+												<li>A/B Testing, SRM Diagnostics &amp; Data Leakage Audits</li>
+												<li>Time-Series Forecasting &amp; Statistical Inference</li>
+											</ul>
+											<h5>Remote Operations &amp; Education</h5>
+											<ul class="alt">
+												<li><strong>HBSc Data Science &amp; CS (Minor in Economics)</strong> &mdash; University of Toronto (CGPA 3.82 / 4.00, Dean&rsquo;s List 2022&ndash;2025)</li>
+												<li>Asynchronous Distributed Workflows &amp; SOP Systems</li>
+												<li>Technical-to-Plain-English Executive Communication</li>
+											</ul>
+										</div>
+									</div>
+								</section>
+
+								<hr />
+
+								<!-- Section 3: Portfolio Benchmark Table -->
+								<section>
+									<h4>Pinned Benchmark Projects</h4>
+									<div class="table-wrapper">
+										<table>
+											<thead>
+												<tr>
+													<th>Repository &amp; Problem Domain</th>
+													<th>Baseline &amp; Verification Method</th>
+													<th>Headline Result</th>
+													<th>Links</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Reproducible Python ML Inference Debugger</strong><br />Numerical Stability &amp; GPU Memory</td>
+													<td>Unpatched FP16 transformer inference script; fixed seeds + deterministic unit checks</td>
+													<td>14.20 GB &rarr; 10.22 GB (&minus;28.0% peak VRAM); 0 NaNs; 100/100 tests pass</td>
+													<td><a href="generic.html#project-ml-debugger">Case Study</a> &bull; <a href="https://github.com/nathanstuartculetta/ml-inference-stability-debugger" target="_blank" rel="noopener noreferrer">Repo</a></td>
+												</tr>
+												<tr>
+													<td><strong>Native PPTX Slide Reconstruction Benchmark</strong><br />Multimodal Visual-to-Editable QA</td>
+													<td>20 static technical/financial screenshots; native editability &amp; rationale rubric</td>
+													<td>&lt;75 min/slide turnaround; full Markdown change logs</td>
+													<td><a href="generic.html#project-pptx-benchmark">Case Study</a> &bull; <a href="https://github.com/nathanstuartculetta/multimodal-pptx-slide-benchmark" target="_blank" rel="noopener noreferrer">Repo</a></td>
+												</tr>
+												<tr>
+													<td><strong>Cross-Source Attribution &amp; SRM Audit Playbook</strong><br />Marketing Analytics &amp; Experimentation</td>
+													<td>Raw GA4/GSC/ad exports vs. CRM closed-won tables; chi-square SRM &amp; power checks</td>
+													<td>SRM detected (p &lt; 0.01); +14.1% double-count gap; 6-slide action plan</td>
+													<td><a href="generic.html#project-attribution-audit">Case Study</a> &bull; <a href="https://github.com/nathanstuartculetta/attribution-srm-audit-playbook" target="_blank" rel="noopener noreferrer">Repo</a></td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<h5>Career Impact &amp; QA Track Record</h5>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Role &amp; Organization</th>
+													<th>Timeline &amp; Mode</th>
+													<th>Verified Quantified Outcomes</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Independent AI Evaluation &amp; Data Consultant</strong><br />Self-Employed</td>
+													<td>Jun 2025 &ndash; Present<br />Remote (Toronto, ON)</td>
+													<td>40+ Python ML benchmarks (&minus;26% batch memory); 145+ native PPTX slides in 60&ndash;90 min; 25+ enterprise AI case studies</td>
+												</tr>
+												<tr>
+													<td><strong>AI Training &amp; Evaluation Specialist (Contract)</strong><br />TELUS Digital AI Data Solutions</td>
+													<td>Feb 2026 &ndash; Dec 2026<br />Remote (US-Based Team)</td>
+													<td>450+ SFT/quantitative tasks; 97.4% QA audit pass rate; 110+ multi-turn prompts; +22% weekly throughput</td>
+												</tr>
+												<tr>
+													<td><strong>AI Data Evaluator &amp; Quality Specialist (Contract)</strong><br />Scale AI, Inc. (contracted via Outlier)</td>
+													<td>Nov 2025 &ndash; Jan 2026<br />Remote (US-Based Team)</td>
+													<td>600+ remote RLHF pairwise rankings; edge-case business math &amp; extraction prompts; structured error tagging</td>
+												</tr>
+												<tr>
+													<td><strong>Junior Applied Scientist &amp; Experimentation Analyst</strong><br />Wealthsimple</td>
+													<td>May 2024 &ndash; May 2025<br />Hybrid (Toronto, ON)</td>
+													<td>Model sign-off cut from 2 days to 3.5 hrs; 1.7x faster validation; 18 A/B tests audited (3 SRM/bias catches); 4.2% MAE forecasts</td>
+												</tr>
+												<tr>
+													<td><strong>Analytics, Strategy &amp; Executive Presentation Associate</strong><br />Deloitte Canada (Omnia AI Practice)</td>
+													<td>May 2023 &ndash; Apr 2024<br />Hybrid (Toronto, ON)</td>
+													<td>Native PPTX board decks across 9 projects (4 &rarr; 1.5 review cycles); 30+ Excel audits; $1.4M follow-on proposal support</td>
+												</tr>
+												<tr>
+													<td><strong>Marketing Analytics &amp; RevOps Specialist</strong><br />Konrad Group</td>
+													<td>Jun 2022 &ndash; Apr 2023<br />Hybrid (Toronto, ON)</td>
+													<td>Fixed 14% conversion double-counting gap across 8 accounts; +19% organic lead conversion; lead delay 6 hrs &rarr; &lt;15 min</td>
+												</tr>
+												<tr>
+													<td><strong>Operations &amp; Documentation Coordinator</strong><br />TouchBistro</td>
+													<td>Sep 2021 &ndash; May 2022<br />Remote (Toronto, ON)</td>
+													<td>Authored 35+ plain-English SOPs; &minus;30% onboarding lookup time; &gt;99% operational record accuracy</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+								</section>
+
+								<hr />
+
+								<!-- Section 4: Visual Proof Gallery -->
+								<section>
+									<h4>Visual Artifacts &amp; Benchmark Previews</h4>
+									<p>Diagnostic plots, before-and-after native slide comparisons, and cross-source audit readouts from the three pinned benchmark repositories. Click any preview to open full resolution.</p>
+									<div class="box alt">
+										<div class="row gtr-50 gtr-uniform">
+											<div class="col-4 col-12-small">
+												<span class="image fit"><a href="images/gpu-memory.jpg" target="_blank" rel="noopener noreferrer"><img src="images/gpu-memory.jpg" alt="GPU memory profiling chart before and after optimization" /></a></span>
+												<p><strong>Fig 1:</strong> Peak GPU VRAM &amp; stability benchmark (14.20 GB &rarr; 10.22 GB, &minus;28.0%).</p>
+											</div>
+											<div class="col-4 col-12-small">
+												<span class="image fit"><a href="images/slide-reconstruction.jpg" target="_blank" rel="noopener noreferrer"><img src="images/slide-reconstruction.jpg" alt="Before and after native PowerPoint slide reconstruction" /></a></span>
+												<p><strong>Fig 2:</strong> Static engineering screenshot vs. rebuilt native PPTX slide &amp; change log.</p>
+											</div>
+											<div class="col-4 col-12-small">
+												<span class="image fit"><a href="images/cross-source-attribution.jpg" target="_blank" rel="noopener noreferrer"><img src="images/cross-source-attribution.jpg" alt="GA4 versus CRM attribution variance and SRM diagnostic chart" /></a></span>
+												<p><strong>Fig 3:</strong> GA4 vs. CRM variance (+14.1% gap), SRM chi-square test &amp; 6-slide plan.</p>
+											</div>
+										</div>
+									</div>
+								</section>
+
+								<hr />
+
+								<!-- Section 5: Certifications & Direct Contact -->
+								<section>
+									<h4>Verified Certifications</h4>
+									<div class="row">
+										<div class="col-6 col-12-medium">
+											<ul>
+												<li><strong>Generative AI with Large Language Models</strong> &mdash; DeepLearning.AI &amp; AWS (Coursera)</li>
+												<li><strong>Machine Learning Engineering for Production (MLOps)</strong> &mdash; DeepLearning.AI</li>
+												<li><strong>Prompt Engineering for LLMs</strong> &mdash; Vanderbilt University</li>
+											</ul>
+										</div>
+										<div class="col-6 col-12-medium">
+											<ul>
+												<li><strong>Google Analytics 4 (GA4) Individual Qualification</strong> &mdash; Google Skillshop</li>
+												<li><strong>HubSpot RevOps &amp; CRM Architecture Certification</strong> &mdash; HubSpot Academy</li>
+											</ul>
+										</div>
+									</div>
+
+									<h5>Direct Links &amp; Contact</h5>
+									<ul class="actions">
+										<li><a href="mailto:nathanstuartculetta@gmail.com" class="button primary icon solid fa-envelope">Email Nathan</a></li>
+										<li><a href="https://github.com/nathanstuartculetta" target="_blank" rel="noopener noreferrer" class="button icon brands fa-github">GitHub Profile</a></li>
+										<li><a href="https://www.linkedin.com/in/nathan-stuart-culetta" target="_blank" rel="noopener noreferrer" class="button icon brands fa-linkedin">LinkedIn</a></li>
+										<li><a href="generic.html" class="button">Read Case Studies</a></li>
+									</ul>
+								</section>
+
+							</div>
+						</section>
+					</article>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<ul class="icons">
+							<li><a href="https://www.linkedin.com/in/nathan-stuart-culetta" target="_blank" rel="noopener noreferrer" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
+							<li><a href="https://github.com/nathanstuartculetta" target="_blank" rel="noopener noreferrer" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+							<li><a href="mailto:nathanstuartculetta@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+						</ul>
+						<ul class="copyright">
+							<li>&copy; Nathan Stuart Culetta &mdash; Toronto, ON, Canada</li>
+							<li>Design: <a href="http://html5up.net" target="_blank" rel="noopener noreferrer">HTML5 UP</a> (Spectral, CCA 3.0)</li>
+						</ul>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>

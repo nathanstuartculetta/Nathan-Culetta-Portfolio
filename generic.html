@@ -1,0 +1,237 @@
+<!DOCTYPE HTML>
+<!--
+	Spectral by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+	Adapted for Nathan Stuart Culetta — Project Case Studies & Evaluation Methodology
+-->
+<html lang="en">
+	<head>
+		<title>Case Studies &amp; Methodology | Nathan Stuart Culetta</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="Detailed problem framing, baselines, engineering decisions, and failure-mode analyses for Nathan Stuart Culetta's benchmark portfolio projects." />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<link rel="icon" type="image/jpeg" href="images/profile-avatar.jpg" />
+		<style>
+			/* Top-right standard profile avatar & preview polish */
+			#header nav > ul {
+				display: flex;
+				align-items: center;
+			}
+			#header nav > ul > li.nav-avatar {
+				display: flex;
+				align-items: center;
+				height: 3em;
+				padding: 0 1em 0 0.25em;
+				margin: 0;
+			}
+			#header nav > ul > li.nav-avatar > a.profile-icon-link {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				padding: 0;
+				border: 0;
+				line-height: 0;
+				height: auto;
+			}
+			#header nav > ul > li.nav-avatar > a.profile-icon-link img {
+				width: 34px;
+				height: 34px;
+				border-radius: 50%;
+				object-fit: cover;
+				border: 2px solid #eab308;
+				box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+				transition: transform 0.2s ease, border-color 0.2s ease;
+				display: block;
+			}
+			#header nav > ul > li.nav-avatar > a.profile-icon-link:hover img {
+				transform: scale(1.08);
+				border-color: #fde047;
+			}
+			.spotlight .image a,
+			.box.alt .image.fit a {
+				display: block;
+				border: 0;
+			}
+			.spotlight .image img,
+			.box.alt .image.fit img {
+				border-radius: 4px;
+				box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+			}
+			@media screen and (max-width: 736px) {
+				#header nav > ul > li.nav-avatar {
+					padding: 0 0.65em 0 0.15em;
+				}
+				#header nav > ul > li.nav-avatar > a.profile-icon-link img {
+					width: 30px;
+					height: 30px;
+				}
+			}
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Page Wrapper -->
+			<div id="page-wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<h1><a href="index.html">Nathan Stuart Culetta</a></h1>
+						<nav id="nav">
+							<ul>
+								<li class="special">
+									<a href="#menu" class="menuToggle"><span>Menu</span></a>
+									<div id="menu">
+										<ul>
+											<li><a href="index.html">Home</a></li>
+											<li><a href="generic.html">Case Studies &amp; Methodology</a></li>
+											<li><a href="elements.html">Benchmarks, Rubrics &amp; Stack</a></li>
+											<li><a href="https://github.com/nathanstuartculetta" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+											<li><a href="https://www.linkedin.com/in/nathan-stuart-culetta" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+										</ul>
+									</div>
+								</li>
+								<li class="nav-avatar">
+									<a href="https://github.com/nathanstuartculetta" target="_blank" rel="noopener noreferrer" class="profile-icon-link" title="Nathan Stuart Culetta — GitHub Profile">
+										<img src="images/profile-avatar.jpg" alt="Nathan Stuart Culetta profile icon" width="34" height="34" />
+									</a>
+								</li>
+							</ul>
+						</nav>
+					</header>
+
+				<!-- Main -->
+					<article id="main">
+						<header>
+							<h2>Case Studies &amp; Methodology</h2>
+							<p>Problem framing, baseline comparisons, design trade-offs, and documented failure modes</p>
+						</header>
+						<section class="wrapper style5">
+							<div class="inner">
+
+								<!-- Quick Jump Navigation -->
+								<ul class="actions">
+									<li><a href="#project-ml-debugger" class="button small">1. ML Inference Debugger</a></li>
+									<li><a href="#project-pptx-benchmark" class="button small">2. Native PPTX Benchmark</a></li>
+									<li><a href="#project-attribution-audit" class="button small">3. Attribution &amp; SRM Audit</a></li>
+								</ul>
+
+								<hr />
+
+								<!-- CASE STUDY 1 -->
+								<section id="project-ml-debugger">
+									<h3>1. Reproducible Python ML Inference Debugger</h3>
+									<p><em>Stack: Python, CLI Workflows, AI Coding Agents, Deterministic Unit Checks</em></p>
+									<span class="image fit"><a href="images/gpu-memory.jpg" target="_blank" rel="noopener noreferrer"><img src="images/gpu-memory.jpg" alt="GPU Memory and Stability Benchmark terminal run and VRAM allocation plot" /></a></span>
+
+									<h4>Problem &amp; Data Scope</h4>
+									<p>Open-source transformer inference scripts frequently degrade silently under memory pressure or mixed-precision FP16 execution&mdash;producing NaN logits, drifting outputs across runs, or exhausting GPU VRAM on long batches. This standalone Python CLI harness reproduces those failure conditions on public/synthetic prompt batches with fixed random seeds (<code>seed=42</code>), separating observed benchmark measurements from production deployment assumptions.</p>
+
+									<h4>Baseline &amp; Metric Selection</h4>
+									<p>Rather than tracking raw throughput alone, the patched pipeline is evaluated against an unmodified inference baseline across three metrics: <strong>peak GPU VRAM consumption</strong>, <strong>numerical stability (zero NaN/Inf occurrences)</strong>, and <strong>100/100 deterministic unit check parity</strong>. Silent numerical drift is far costlier than an immediate runtime crash because corrupted predictions pass downstream undetected.</p>
+
+									<h4>Key Decisions &amp; Measured Result</h4>
+									<p>By systematically isolating tensor retention inside inference loops (tensor lifecycle cleanup &amp; <code>torch.no_grad()</code>), adding FP16 underflow scale guards, and wrapping every candidate fix in automated CLI checks, the final harness reduced peak GPU VRAM from <strong>14.20 GB to 10.22 GB (&minus;28.0%, 3.98 GB saved)</strong> while eliminating step-48 NaN spikes and passing <strong>100/100 deterministic unit tests</strong>.</p>
+
+									<h4>Where It Fails &amp; Next Steps</h4>
+									<p>Memory savings narrow on very short batch lengths where static model weights dominate VRAM, and low-level CUDA kernel nondeterminism can still vary slightly across GPU architectures. In production, the harness would run as a gated CI check before any model checkpoint or dependency upgrade merges to main.</p>
+
+									<ul class="actions">
+										<li><a href="https://github.com/nathanstuartculetta/ml-inference-stability-debugger" target="_blank" rel="noopener noreferrer" class="button primary small">Inspect GitHub Repository</a></li>
+										<li><a href="https://github.com/nathanstuartculetta" target="_blank" rel="noopener noreferrer" class="button small">All Repositories</a></li>
+									</ul>
+								</section>
+
+								<hr />
+
+								<!-- CASE STUDY 2 -->
+								<section id="project-pptx-benchmark">
+									<h3>2. Native PowerPoint Slide Reconstruction &amp; Change-Log Benchmark</h3>
+									<p><em>Stack: Microsoft PowerPoint (PPTX), Multimodal QA, Data Visualization, Change-Log Documentation</em></p>
+									<span class="image fit"><a href="images/slide-reconstruction.jpg" target="_blank" rel="noopener noreferrer"><img src="images/slide-reconstruction.jpg" alt="Side-by-side comparison of static raster architecture diagram rebuilt into a native editable PowerPoint slide with change log" /></a></span>
+
+									<h4>Problem &amp; Data Scope</h4>
+									<p>Technical teams routinely paste flat screenshots of engineering diagrams, A/B test tables, and budget sheets into executive decks, leaving leadership with blurry visuals that cannot be edited or audited. Using 20 sanitized, synthetic business and engineering source images (zero confidential client data), this benchmark establishes a repeatable workflow for rebuilding flat images into clean, fully editable native PowerPoint slides.</p>
+
+									<h4>Baseline &amp; Metric Selection</h4>
+									<p>Each reconstructed slide is audited against the original static screenshot using a strict rubric: <strong>100% native editability</strong> (editable vector shapes, connectors, and native data tables), <strong>decision-focused executive action titles</strong>, <strong>zero numerical transcription errors</strong>, and a turnaround ceiling of <strong>under 75 minutes per slide</strong>.</p>
+
+									<h4>Key Decisions &amp; Defensible Change Logs</h4>
+									<p>Every rebuilt slide ships with a structured Markdown change log documenting: (1) what was fixed for clarity or visual hierarchy, (2) how static headers were rewritten into executive action titles, and (3) why accurate original metrics or caveats were intentionally left untouched. This mirrors the auditable justification expected in multimodal AI rubric evaluation and management consulting reviews.</p>
+
+									<h4>Where It Fails &amp; Next Steps</h4>
+									<p>Dense legacy system diagrams with 30+ interlocking nodes cannot be compressed onto a single executive slide without losing engineering specificity; in those cases, the change log explicitly recommends splitting the content into an executive summary slide plus a technical appendix. Next step: automate basic font, color-contrast, and numerical-parity checks using Python <code>python-pptx</code> validation scripts.</p>
+
+									<ul class="actions">
+										<li><a href="https://github.com/nathanstuartculetta/multimodal-pptx-slide-benchmark" target="_blank" rel="noopener noreferrer" class="button primary small">Inspect GitHub Repository</a></li>
+										<li><a href="https://github.com/nathanstuartculetta" target="_blank" rel="noopener noreferrer" class="button small">All Repositories</a></li>
+									</ul>
+								</section>
+
+								<hr />
+
+								<!-- CASE STUDY 3 -->
+								<section id="project-attribution-audit">
+									<h3>3. Cross-Source Attribution &amp; Experimentation Audit Playbook</h3>
+									<p><em>Stack: SQL, Google Analytics 4 (GA4), Google Search Console (GSC), Excel, Statistical Inference</em></p>
+									<span class="image fit"><a href="images/cross-source-attribution.jpg" target="_blank" rel="noopener noreferrer"><img src="images/cross-source-attribution.jpg" alt="Cross-Source Attribution and Experimentation Audit Playbook dashboard showing SRM chi-square test and GA4 vs CRM gap" /></a></span>
+
+									<h4>Problem &amp; Data Scope</h4>
+									<p>Marketing and product teams often make budget or launch decisions from conflicting dashboards&mdash;where GA4 over-counts conversions due to cross-domain tag errors or an A/B test looks significant despite broken randomization. Built on realistic synthetic exports across GA4, GSC, paid ad spend, and CRM closed-won revenue tables, this playbook enforces chronological data splits and explicit checks against lookahead data leakage.</p>
+
+									<h4>Baseline &amp; Metric Selection</h4>
+									<p>Raw platform-reported conversions and unvalidated p-values serve as the baseline. The audit layers three guardrails: <strong>CRM revenue variance reconciliation (%)</strong>, <strong>chi-square Sample-Ratio Mismatch (SRM) tests</strong>, and <strong>statistical power / minimum detectable effect (MDE) checks</strong>. Shipping a feature or scaling ad spend on a biased split test is typically more expensive than pausing rollout for a 24-hour instrumentation fix.</p>
+
+									<h4>Key Decisions &amp; Executive Translation</h4>
+									<p>On the benchmark dataset (100,000 experiment users and 14,240 GA4-reported transactions), the playbook flags an onboarding SRM failure (<strong>chi-square = 25.56, p &lt; 0.01</strong>) and isolates a <strong>+14.1% conversion double-counting gap</strong> ($84,300 attributed revenue overestimate vs. 12,230 CRM-verified purchases), feeding directly into a concise <strong>6-slide executive action plan</strong>.</p>
+
+									<h4>Where It Fails &amp; Next Steps</h4>
+									<p>Synthetic datasets cannot capture offline sales touches, cookie-consent drop-offs across jurisdictions, or true gross-margin variance by channel. In a live stack, these SQL reconciliation queries and SRM checks would run on a weekly automated schedule with alert thresholds routed to RevOps and analytics leads.</p>
+
+									<ul class="actions">
+										<li><a href="https://github.com/nathanstuartculetta/attribution-srm-audit-playbook" target="_blank" rel="noopener noreferrer" class="button primary small">Inspect GitHub Repository</a></li>
+										<li><a href="https://github.com/nathanstuartculetta" target="_blank" rel="noopener noreferrer" class="button small">All Repositories</a></li>
+									</ul>
+								</section>
+
+								<hr />
+
+								<h4>Next: Inspect Full Metrics, Rubric Standards &amp; Technical Stack</h4>
+								<p>Review the structured benchmark tables, career QA metrics, sample verification snippets, and visual comparison gallery on the reference page.</p>
+								<ul class="actions">
+									<li><a href="elements.html" class="button primary">Benchmarks, Rubrics &amp; Stack</a></li>
+									<li><a href="index.html" class="button">Back to Home</a></li>
+								</ul>
+
+							</div>
+						</section>
+					</article>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<ul class="icons">
+							<li><a href="https://www.linkedin.com/in/nathan-stuart-culetta" target="_blank" rel="noopener noreferrer" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
+							<li><a href="https://github.com/nathanstuartculetta" target="_blank" rel="noopener noreferrer" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+							<li><a href="mailto:nathanstuartculetta@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+						</ul>
+						<ul class="copyright">
+							<li>&copy; Nathan Stuart Culetta &mdash; Toronto, ON, Canada</li>
+							<li>Design: <a href="http://html5up.net" target="_blank" rel="noopener noreferrer">HTML5 UP</a> (Spectral, CCA 3.0)</li>
+						</ul>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
